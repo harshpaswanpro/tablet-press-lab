@@ -1,0 +1,9 @@
+export default {
+  slug: 'tablet-press-lab', title: 'Strong, but not too strong', h1: 'Strong, but not <em>too strong</em>', layout: '', start: 'Make a tablet', alt: 'A tablet press in a bright lab, and a glass of water in which a tablet falls apart.',
+  desc: 'A tablet must survive the bottle and fall apart in the stomach. Choose the glue, the splitter and the force, then see which recipe is safe.',
+  intro: 'A tablet must survive the bottle, and then fall apart in your stomach. You choose the glue, the splitter and the force. Can you find a recipe that works every day?',
+  src: 'Simulated batches of a made-up 100 mg tablet. A Quality by Design project.',
+  theme: '--back:#dfeeee;--fog:239 247 246;--text:#12363b;--soft:#4b6c70;--panel:#ffffffF5;--ptext:#12363b;--psoft:#4b6c70;--btn:#d3e6e5;--go:#0f7f84;--goink:#fff;--hot:#d6455d;--mark:#d6455d;--rail:#dcebea;--read:#0c6e73;--bad:#c93650;--dlg:#fff;--hw:650;--ls:-.03em;--rad:99px;--h1:5.4vw;--h1m:11vw;--okc:#0f9f7a',
+  css: '#num{font-size:clamp(50px,5.6vw,84px)}#veil{background:#eef7f6}button:hover,.btn:hover{filter:brightness(1.07)}',
+  how: '<p>Every batch in the game comes from four fitted models: hardness, powder lost, time to fall apart and drug released. They were fitted to 15 batches of a Box-Behnken plan.</p><h3>Drift</h3><p>In the 2,000 batch test, each setting moves a little every time: 0.15% for binder and disintegrant, 0.4 kN for force. Each measurement also gets its own noise. These sizes are assumptions.</p><h3>The limits</h3><p>Hardness 5 to 10 kp, powder lost up to 1%, falls apart within 15 minutes, at least 80% of the drug released in 30 minutes. The disintegrant is kept at 5% or less.</p><h3>What to be careful about</h3><p>The 15 batches come from a simulator, and so do the batches that confirm the result. This shows a way of working. It is not a real product or lab data.</p>'
+}

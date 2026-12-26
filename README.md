@@ -1,74 +1,51 @@
-# QbD Tablet Process Development: DoE, Design Space and Scale-Up (Simulated)
+# Strong, but not too strong
 
-![Python](https://img.shields.io/badge/Python-pandas%20%7C%20statsmodels-3776AB?logo=python&logoColor=white)
+A tablet must survive the bottle and then fall apart in your stomach. Which recipe does both, every day?
 
-An end-to-end Quality by Design (QbD) workflow for a **hypothetical** 100 mg immediate-release tablet made by wet
-granulation, built in Python: risk assessment (FMEA) → Box-Behnken DoE → response-surface models → Monte Carlo
-design space → confirmatory batches → scale-up plan and control strategy.
+**Short answer: binder 3.8%, disintegrant 5.0%, 13.2 kN of force. It passed all four tests in 10,000 of 10,000 simulated runs, because it sits far from the edges of the safe zone.**
 
-> **Important:** the experimental responses are **simulated** from documented relationships (see
-> [`report/QbD_Process_Development_Report.md`](report/QbD_Process_Development_Report.md), Appendix A). This project
-> demonstrates a method; it is not a real formulation or laboratory data.
+**[▶ Make a tablet](https://harshpaswanpro.github.io/tablet-press-lab/)** · **[Read the full report](report/QbD_Process_Development_Report.md)** · **[See all my projects](https://harshpaswanpro.github.io/)**
 
-![Design space](outputs/design_space.png)
+[![A tablet press and a glass of water with a tablet falling apart](assets/lab.jpg)](https://harshpaswanpro.github.io/tablet-press-lab/)
 
-## Key results
+You choose the glue, the splitter and the force, and press. Four tests tell you if it worked. Then your recipe runs for 2,000 batches with small daily drift.
+
+> The batches are **simulated**. This is a made-up 100 mg tablet and shows a method, not a real product.
+
+## What I found
 
 | Item | Result |
 |---|---|
-| Critical factors (from FMEA of 10 parameters) | Binder %, disintegrant %, compression force |
-| Design | Box-Behnken, 15 runs (3 centre points), 4 responses |
-| Model quality | Predicted R² 0.955 to 0.993; lack-of-fit not significant for all four |
-| Validation vs known simulator effects | 16 of 18 true effects inside 95% CI; 1 false positive |
-| Proposed operating point | Binder 3.8%, disintegrant 5.0% (practical limit), force 13.2 kN |
-| Probability all CQAs pass (Monte Carlo) | 100% in 10,000 simulated runs (design space = 56.2% of explored cube) |
-| Confirmatory batches | 12 of 12 results within specification; 12 of 12 inside 95% prediction interval |
-| Batch sizes | Lab 1 kg, exhibit 25 kg, commercial 135 kg (coating pan is the limiting unit) |
-| Capacity check | 112 batches/year, about 1,867 press hours/year (assumed demand 60 million tablets/year) |
+| Settings that matter most, from a risk ranking of 10 | Binder, disintegrant, force |
+| Batches needed | 15 (Box-Behnken plan), instead of 27 for every mix of three levels |
+| Safe recipes (pass at least 9 times in 10) | 56% of the range I studied |
+| Chosen recipe | 3.8% binder, 5.0% disintegrant, 13.2 kN |
+| Check batches | 12 of 12 results inside the limits, and 12 of 12 where the model expected |
+| Batch sizes | 1 kg in the lab, 25 kg, then 135 kg. The coating pan sets the limit |
 
-## Workflow
+- **Glue and force pull both ways.** They make the tablet strong and slow at the same time. Disintegrant is what buys you room.
+- **One good batch proves little.** A recipe near the edge passes today and fails when the force drifts by 0.4 kN.
+- **The models are good but not perfect.** They found 16 of 18 true effects within their range, with one false alarm.
 
-| Step | Script | Output |
-|---|---|---|
-| 1. QTPP, CQAs and FMEA risk ranking | `step1_qtpp_fmea.py` | `qtpp_cqa.csv`, `fmea.csv`, `fmea_pareto.png` |
-| 2. Box-Behnken design | `step2_doe_design.py` | `doe_design.csv`, `doe_design_plot.png` |
-| 3. Simulated responses | `step3_simulate_responses.py` | `doe_results.csv`, `response_main_effects.png` |
-| 4. Response-surface models and ANOVA | `step4_rsm_anova.py` | `model_summary.csv`, `model_coefficients.csv`, `validation_vs_truth.csv`, `models.json` |
-| 5. Desirability and Monte Carlo design space | `step5_design_space.py` | `design_space_grid.csv`, `step5_results.json`, `design_space.png` |
-| 6. Confirmatory batches | `step6_confirmatory_batches.py` | `cb_results.csv`, `cb_confirmation.png` |
-| 7. Scale-up plan and control strategy | `step7_scaleup_plan.py` | raw materials, equipment train, scale-up parameters, control strategy, flow chart |
+## How it is built
 
-![Confirmatory batches](outputs/cb_confirmation.png)
-![Process flow](outputs/process_flow_scaleup.png)
-
-## How to reproduce
+| Path | What it does |
+|---|---|
+| `step1_qtpp_fmea.py` | What the tablet must do, and a risk ranking (FMEA) |
+| `step2` to `step4` | The 15 batch plan, the simulated results and the four models |
+| `step5_design_space.py` | The safe zone, with 1,000 drifting runs for each recipe |
+| `step6`, `step7` | Check batches, and the plan for bigger batches |
+| `web/` | The 3D lab, written with three.js. It uses the same four models |
 
 ```
 pip install -r requirements.txt
 python run_all.py
+npm install && npm run build
 ```
 
-All outputs are written to `outputs/`. The random seeds are fixed, so results are reproducible.
+## Be careful
 
-## Limitations
+- The check batches use the same simulator as the first 15. They test my analysis, not a real tablet.
+- Drying, milling and particle size were held fixed. Limits, drift and machine sizes are assumptions, listed in the report.
 
-- Simulated data and assumed coefficients; the confirmation step uses the same simulator as the DoE, so it validates the
-  analysis pipeline, not a real product.
-- Valid only inside the studied factor ranges; granulation endpoint, drying, milling and API particle size were held fixed.
-- Equipment sizes, densities and demand are generic assumptions (report Appendix B); scale-up parameters are starting
-  points to be confirmed in exhibit batches.
-
-## Repository structure
-
-```
-.
-├── README.md
-├── requirements.txt
-├── run_all.py
-├── step1_qtpp_fmea.py ... step7_scaleup_plan.py
-├── report/QbD_Process_Development_Report.md
-└── outputs/            # generated by the scripts
-```
-
-## Author
-Harsh Paswan, B.Tech Chemical Engineering, BIT Mesra. GitHub: [@harshpaswanpro](https://github.com/harshpaswanpro)
+By Harsh Paswan.
